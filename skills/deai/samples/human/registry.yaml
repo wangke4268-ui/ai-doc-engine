@@ -1,0 +1,292 @@
+# 人类写作样本索引（已修正）
+
+samples:
+  - id: human-001
+    file: 范文.txt
+    type: social-media-long
+    title: Markdown格式的AI时代意义
+    words: ~3500
+    date_added: 2026-06-04
+    notes: 公众号长文。飞书新功能触发，个人经历驱动，知识传播意图。有产品叙事设计，但语言口语化（"还挺牛逼的""体验极佳"），CTA模板化是平台惯例而非AI特征
+
+  - id: human-002
+    file: 范文1.txt
+    type: commentary
+    title: GPT-image-2与黑暗森林
+    words: ~4000
+    date_added: 2026-06-04
+    notes: 热点评论。真实事件触发（GPT-image-2上线、群友猜疑链），个人策略剖白（"三年前我就决定..."），时间地点具体。语言有个性（"猜疑链闭环了""有点恍惚"）
+
+  - id: human-003
+    file: 范文2.txt
+    type: social-media-long
+    title: AI时代人才的6点特质
+    words: ~5000
+    date_added: 2026-06-04
+    notes: 结构化清单文。招聘爆文触发，六特质并列展开，但每节内部有个人经验（面试场景、创业经历）。"叠个甲"自嘲式免责是高度人类的社交策略。CTA是平台惯例。H-C15核心样本——框架为自创（"我把他们总结成了六个特质"），非导入外部权威
+
+  - id: human-004
+    file: 范文3.txt
+    type: social-media-long
+    title: AI使用度10级进阶
+    words: ~5500
+    date_added: 2026-06-04
+    notes: 游戏化框架文。饭局对话触发，"叠个甲"免责声明，四维十级框架。框架虽然先置但来源交代清楚（"我想了很久""把三年观察捋了一遍"）。结尾有分享引导（平台惯例）。H-C15核心样本——框架从三年观察中生长（"脑子里突然有了一个idea"），个人命名体系，设计痕迹可见
+
+  - id: human-005
+    file: 道德经.txt
+    type: philosophical-ancient
+    title: 道德经（王弼通行本）
+    words: ~5000（文言）
+    date_added: 2026-06-04
+    notes: 先秦哲思箴言体。独立提供的额外人类样本。极端压缩表达、悖论式认知、认识论谦逊、自然隐喻论证引擎
+
+  - id: human-006
+    file: 黄金时代.txt
+    type: literary-fiction
+    title: 黄金时代（王小波）
+    words: ~25000
+    date_added: 2026-06-04
+    notes: 中篇小说。第一人称叙事（"王二"），知青时代背景。叙事驱动而非观点驱动——存在/自由/证明的主题从荒诞场景中自然浮现，不靠论证靠故事。粗粝口语直出（"鸡巴""小和尚""破鞋"），性作为哲学隐喻工具。节奏极端不规律：长叙事后突然短句暴击（"生活就是个缓慢受锤的过程"）。哲理不解释不升华，场景呈现完戛然而止。
+
+  - id: human-007
+    file: 白银时代.txt
+    type: literary-fiction
+    title: 白银时代（王小波）
+    words: ~30000
+    date_added: 2026-06-04
+    notes: 中篇小说。元小说结构——"我在写作公司写一篇名为《师生恋》的小说"，同一个故事写了十几遍，每次微调，在重复中深化。未来设定（2020年）与历史（埃及托勒密王朝）与现实三重交织。循环重写结构（H-S07核心样本），作者/叙述者多重分离。粗粝口语+哲学暴击并存。
+
+  - id: human-008
+    file: 黑铁时代.txt
+    type: literary-fiction
+    title: 黑铁时代（王小波）
+    words: ~6000
+    date_added: 2026-06-04
+    notes: 中篇小说。网络虚拟世界（"戴上耳机"）与现实（黑铁公寓）多层交织，多视角切换（"我"/秃头/401女孩/管理员）。碎片化叙事，故意未完成——故事没有真正结局。虚拟世界中的规则设计（"虚拟的世界不容许任何情绪激动"）成为自由/控制命题的隐喻载体。
+
+  - id: human-009
+    file: 工作/技术文档类/实施方案.txt
+    type: work-document
+    title: 科研实验数据管理系统总体设计方案
+    words: ~13000
+    date_added: 2026-06-04
+    notes: 军用软件总体设计方案（秘密级）。品高软件为空军特色医学中心编写。GJB标准体系，完整文档元数据（密级/阶段标记/版本/会签/变更记录表），需求→架构→详细设计→关键技术→质量因素的标准结构。人类技术文档的核心样本——层次化编号、需求追踪矩阵、指标响应表。
+
+  - id: human-010
+    file: 工作/技术文档类/实施方案例文.txt
+    type: work-document
+    title: 陕鼓集团虚拟化服务器租赁项目实施方案
+    words: ~10000
+    date_added: 2026-06-04
+    notes: VMware vSphere实施部署方案。东华软件编写。逐步操作流程：环境准备→端口说明→硬件配置清单→ESXi部署→vCenter安装→网络/存储配置→应用迁移→测试验收→培训。人类操作文档的典型特征——具体到端口号/硬件型号/IP规划，非对称深度（关键步骤详细、通用步骤简略）。
+
+  - id: human-011
+    file: 工作/技术文档类/技术白皮书.txt
+    type: work-document
+    title: 华为FusionCloud数据中心虚拟化解决方案技术白皮书
+    words: ~20000
+    date_added: 2026-06-04
+    notes: 华为产品技术白皮书（2013年）。执行摘要→产品简介→功能描述（技术原理+架构+计算/存储/网络虚拟化+高可用+安全+管理+节能）→平台应用→结论。产品文档的标准结构。技术深度从原理到特性到应用场景逐层展开。含缩略语表。
+
+  - id: human-012
+    file: 工作/技术文档类/例文.txt
+    type: work-document
+    title: 某学院云平台总体设计方案
+    words: ~28000
+    date_added: 2026-06-04
+    notes: 品高云（BingoCloud）教育行业云平台设计方案。完整方案架构：设计原则→功能架构→区域规划→物理拓扑→计算/存储/网络资源池设计→运维管理→自助服务→实施计划→功能特点详解。有人类技术文档的"响应式写作"特征（需求→方案→证据），非对称深度（某些段落极详细如端口列表，某些段落模板化）。
+
+  - id: human-013
+    file: 工作/技术文档类/例子文.txt
+    type: work-document
+    title: VMware Horizon虚拟桌面解决方案建议书
+    words: ~45000
+    date_added: 2026-06-04
+    notes: VMware Horizon 7桌面虚拟化建议书（V7.0，作者周晶）。需求分析→方案概述→技术详解→方案设计→方案优势→专业服务→支持服务→培训服务。技术建议书的标准结构。版本历史记录完善（2016/06/27 V7.0初稿），包含具体产品组件详解（vSphere/vSAN/Horizon/ThinApp/App Volumes/UEM/Mirage）。
+
+  - id: human-014
+    file: 工作/技术文档类/例文2.txt
+    type: work-document
+    title: 石家庄轨道交通4号线城轨云技术文件
+    words: ~140000
+    date_added: 2026-06-04
+    notes: 政府招标采购技术规格书（甲供）。中国铁路设计集团编写。城市轨道交通云平台+大数据平台采购技术要求。层次编号极深（3.1.1.1级别），覆盖系统方案、软件功能、网络安全、性能指标、测试验收、培训服务等。采购技术文件的典型特征：每项要求精确到参数值、响应格式固定、含合规性检查清单。
+
+  # === evo-006: 王小波全集 (2026-06-04) ===
+  - id: human-015
+    file: wangxiaobo-txt/essay.tex
+    type: essay-collection
+    title: 王小波杂文集（沉默的大多数等）
+    words: ~180000
+    date_added: 2026-06-04
+    notes: 杂文合集（686KB LaTeX）。论证性非虚构写作，但以叙事声音驱动而非逻辑框架驱动。核心特征：具体经验作为论证引擎（插队/留学/工厂经历直接成为论据）、讽刺作为论证工具（非装饰性幽默）、道德清晰但不道德化（"我不尊重这种想法"而非"这是错的"）、粗俗作为认知工具（"手淫台湾，意淫大陆"）、离题式论证（表面跑题实为正题）、挑衅式开头（直接攻击流行观点）。与探索式（§一）非虚构的区别：杂文是论证驱动的，探索式是思考过程驱动的。
+
+  - id: human-016
+    file: wangxiaobo-txt/hongfuyeben_10.tex
+    type: literary-fiction
+    title: 红拂夜奔（王小波）
+    words: ~160000
+    date_added: 2026-06-04
+    notes: 长篇小说（597KB LaTeX）。唐传奇人物（李靖/红拂/虬髯公）的荒诞重构——历史是哲学喜剧的画布，不是精确考据的对象。核心结构：古今双线交织（现代"王二"证明费尔马定理 + 隋唐李靖发明开方机器），两层互为隐喻。元层自返达到极致：叙述者在文本中不断讨论自己在写的这本书。学术术语戏谑使用（"马尔库塞《单向度的人》""费尔南·布罗代尔"），智慧被超越→"暧昧不清"，有趣被超越→"庄严滞重"。身体/性/权力/自由的哲学命题通过荒诞历史叙事承载。确认并深化现有叙事指纹H-C10~H-N03。
+
+  - id: human-017
+    file: wangxiaobo-txt/wanshousi.tex
+    type: literary-fiction
+    title: 万寿寺（王小波）
+    words: ~140000
+    date_added: 2026-06-04
+    notes: 长篇小说（517KB LaTeX）。核心结构：失忆的小说家在阅读自己写的手稿——现实（万寿寺/医院）与手稿中的故事（薛嵩/红线/刺客）双层交织，且手稿本身被反复重写。确认H-S07（循环重写结构）最极端的体现——同一个故事（薛嵩和红线）被写了无数遍，每次细节不同。元层自返（H-C12）和多重分离（H-N01）在此达到最复杂形态。
+
+  - id: human-018
+    file: wangxiaobo-txt/wanshousi-1.tex + wanshousi-2.tex
+    type: literary-fiction
+    title: 万寿寺（续/别稿）
+    words: ~140000
+    date_added: 2026-06-04
+    notes: 万寿寺的续写和别稿（共512KB）。多版本共存本身就是H-S07的证据——王小波对同一故事的反复重写不是修改，是不同版本各自存在。
+
+  - id: human-019
+    file: wangxiaobo-txt/xunzhaowushuang.tex
+    type: literary-fiction
+    title: 寻找无双（王小波）
+    words: ~80000
+    date_added: 2026-06-04
+    notes: 长篇小说（300KB LaTeX）。唐传奇《无双传》的荒诞重构。核心命题：记忆与遗忘——"无双"存在过的证据在集体遗忘中消失。确认H-C11（荒诞还原）——整个宣阳坊的"集体记忆"就是一场荒诞剧。
+
+  - id: human-020
+    file: wangxiaobo-txt/gemingshiqideaiqing.tex
+    type: literary-fiction
+    title: 革命时期的爱情（王小波）
+    words: ~80000
+    date_added: 2026-06-04
+    notes: 中篇小说（305KB LaTeX）。文革背景下的性/权力/暴力交织叙事。确认H-N03（身体作为哲学器官）——"帮教"中的暴力与性的纠缠直接通向权力分析。确认H-C11（荒诞还原）——文革逻辑推到极致便是荒诞。
+
+  - id: human-021
+    file: wangxiaobo-txt/weilaishijie.tex
+    type: literary-fiction
+    title: 未来世界（王小波）
+    words: ~55000
+    date_added: 2026-06-04
+    notes: 中篇小说（207KB LaTeX）。反乌托邦叙事——未来社会中"我"被"重新安置"（取消身份/记忆/社会存在）。与白银时代/黑铁时代构成"未来三部曲"。确认H-S08（多现实交织）和H-C11（荒诞还原）。"进步"被还原为暴力——重新安置=社会性死亡。
+
+  - id: human-022
+    file: wangxiaobo-txt/sanshierli.tex
+    type: literary-fiction
+    title: 三十而立（王小波）
+    words: ~30000
+    date_added: 2026-06-04
+    notes: 中篇小说（112KB LaTeX）。与黄金时代共享"王二"叙述者。大学教师生涯，存在的荒诞感在日常中渗透。确认H-C10（叙事即论证）——哲学命题（存在/真诚/妥协）从不被论证，只在场景中呈现。
+
+  - id: human-023
+    file: wangxiaobo-txt/sishuiliunian.tex
+    type: literary-fiction
+    title: 似水流年（王小波）
+    words: ~37000
+    date_added: 2026-06-04
+    notes: 中篇小说（138KB LaTeX）。文革记忆的个人化回溯。确认H-N02（离题即正题）——"跳楼""龟头血肿""贺先生"等看似闲笔的细节才是时代暴力的真正承载者。
+
+  - id: human-024
+    file: wangxiaobo-txt/wodeyinyangliangjie.tex
+    type: literary-fiction
+    title: 我的阴阳两界（王小波）
+    words: ~29000
+    date_added: 2026-06-04
+    notes: 中篇小说（108KB LaTeX）。医院地下室/阳痿作为哲学条件。确认H-N03（身体作为哲学器官）——"阳痿"不是医学问题，是存在状态（"阴"与"阳"的分离）。确认H-C10（叙事即论证）。
+
+  - id: human-025
+    file: wangxiaobo-txt/sishuirouqing.tex
+    type: literary-fiction
+    title: 似水柔情（王小波）
+    words: ~19000
+    date_added: 2026-06-04
+    notes: 中篇小说（71KB LaTeX）。同性恋主题。确认H-C10/H-N03。社会规范与个人欲望的冲突通过具体场景承载。
+
+  # === 短篇小说 ===
+  - id: human-026
+    file: wangxiaobo-txt/bianxingji.tex
+    type: literary-short-story
+    title: 变形记（王小波）
+    words: ~3400
+    date_added: 2026-06-04
+    notes: 短篇小说（12KB LaTeX）。男女身体互换的荒谬推演——一个前提（互换）被探索到所有逻辑后果。性别视角的喜剧性翻转。单前提荒谬推演（Short-H-S01）：不解释为什么互换，只呈现互换后发生了什么。对话即情节推进器。结尾不闭合——"这么变来变去可受不了"。
+
+  - id: human-027
+    file: wangxiaobo-txt/mao.tex
+    type: literary-short-story
+    title: 猫（王小波）
+    words: ~2200
+    date_added: 2026-06-04
+    notes: 极短篇小说（8KB LaTeX）。暴力不评判（Short-H-C01）——猫眼被挖的残酷场景纯呈现，无解释无道德化。极端压缩：整个故事是一次暴击。叙事者只是观察者，不介入不评论。这种"不评论的暴力"比道德谴责更有力。
+
+  - id: human-028
+    file: wangxiaobo-txt/yexingji.tex
+    type: literary-short-story
+    title: 夜行记（王小波）
+    words: ~6700
+    date_added: 2026-06-04
+    notes: 短篇小说（25KB LaTeX）。书生与和尚的夜路对谈——对话即冲突（Short-H-L01），整个故事是一场对话决斗。武侠/骑射/剑术的吹牛竞赛中，世界观在碰撞。荒诞推演：从射雁射雕→射苍蝇射跳蚤→云母刀银丝剑→豆腐造人。结尾：两人互诉心曲→"杀人不是好游戏""抢劫不是好游戏"。
+
+  - id: human-029
+    file: wangxiaobo-txt/zhanfu.tex
+    type: literary-short-story
+    title: 战福（王小波）
+    words: ~6900
+    date_added: 2026-06-04
+    notes: 短篇小说（26KB LaTeX）。现实主义乡村叙事——贫穷/屈辱/短暂希望/破灭。供销社场景中"人中猪狗"的残酷喜剧。确认H-C10（叙事即论证）：战福的命运不需要总结，场景呈现足够。叙事者声音直接介入评论（"他们之中有几个很够枪毙的资格"）。结尾不闭合：希望破灭后叙事终止。
+
+  - id: human-030
+    file: wangxiaobo-txt/yingtaohong.tex
+    type: literary-short-story
+    title: 樱桃红（王小波）
+    words: ~3100
+    date_added: 2026-06-04
+    notes: 短篇小说（11KB LaTeX）。待详读。
+
+  - id: human-031
+    file: wangxiaobo-txt/gexian.tex
+    type: literary-short-story
+    title: 歌仙（王小波）
+    words: ~6900
+    date_added: 2026-06-04
+    notes: 短篇小说（26KB LaTeX）。待详读。
+
+  - id: human-032
+    file: wangxiaobo-txt/donggongxigong.tex
+    type: screenplay
+    title: 东宫西宫（王小波）
+    words: ~6100
+    date_added: 2026-06-04
+    notes: 电影剧本（23KB LaTeX）。对话驱动的场景格式，与小说/杂文完全不同的文体。同性恋/权力/社会规范的命题通过审讯场景展开。剧本格式：场景标题+人物对话+舞台指示。这是文库中唯一的剧本样本——目前不提取指纹（单样本不足），但标记为未来进化储备。
+
+  - id: human-033
+    file: wangxiaobo-txt/2010.tex
+    type: literary-fiction
+    title: 2010（王小波）
+    words: ~54000
+    date_added: 2026-06-04
+    notes: 中篇小说（200KB LaTeX）。反乌托邦叙事。与未来世界/黑铁时代构成未来系列。
+
+  - id: human-034
+    file: wangxiaobo-txt/2015.tex
+    type: literary-fiction
+    title: 2015（王小波）
+    words: ~30000
+    date_added: 2026-06-04
+    notes: 中篇小说（113KB LaTeX）。反乌托邦叙事。未来系列之一。
+
+  - id: human-035
+    file: wangxiaobo-txt/daxuesinianji.tex
+    type: literary-fiction
+    title: 大学四年级（王小波）
+    words: ~26000
+    date_added: 2026-06-04
+    notes: 中篇小说（97KB LaTeX）。待详读。
+
+  - id: human-036
+    file: wangxiaobo-txt/heitieshidai.tex + heitiegongyu.tex
+    type: literary-fiction
+    title: 黑铁时代/黑铁公寓（王小波·别稿）
+    words: ~13000
+    date_added: 2026-06-04
+    notes: 黑铁时代的另一个版本/续写。与原human-008（黑铁时代.txt）构成多版本共存——确认H-S07（循环重写结构）延伸到短中篇。

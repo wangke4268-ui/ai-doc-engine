@@ -2,12 +2,12 @@
 
 ## Repository
 
-10 Claude Code skills forming a gate-controlled long-document processing pipeline for Chinese formal documents.
+11 Claude Code skills: 10-stage long-document pipeline + deai dual-fingerprint writing engine for Chinese formal documents.
 
 ## Structure
 
 ```
-skills/                          # 10 self-contained Claude Code skills
+skills/                          # 11 Claude Code skills
   ai-document-engine-orchestrator/SKILL.md   # Stage 0: Workflow controller
   doc-source-registry/SKILL.md              # Stage 1: Source registration
   doc-structure-splitter/SKILL.md           # Stage 2: Structure splitting
@@ -18,6 +18,13 @@ skills/                          # 10 self-contained Claude Code skills
   docx-layout-illustration/SKILL.md          # Stage 7: DOCX layout
   doc-change-impact/SKILL.md                # Stage 8: Change impact
   doc-final-acceptance/SKILL.md             # Stage 9: Final acceptance
+  deai/                                     # Dual-fingerprint de-AI writing engine
+    SKILL.md, classifier.md, config.yaml,
+    evolution_engine.md, output_rules.md,
+    fingerprints/ (ai/ + human/, 12 files),
+    rules/ (general + by-type/, 8 files),
+    templates/ (scenes/ + lengths/, 8 files),
+    samples/, analyses/
 configs/                         # Template configs for projects
   document_rules.yaml            # Split/compress/deai/output rules
   source_weights.yaml            # Source file registry template

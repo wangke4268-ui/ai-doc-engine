@@ -1,0 +1,166 @@
+evolution_id: evo-009
+date: 2026-06-09
+material: ai写作/卖拐.txt
+material_type: tech-writing（学术框架驱动型流行文化分析）
+material_source: AI深度生成
+words: ~3500
+
+new_ai_fingerprints:
+  - id: F-S10
+    name: 角色→理论标签映射
+    category: 结构指纹（F-S系列）
+    confidence: 中
+    description: >
+      在分析叙事/影视文本时，为每个角色精确分配理论框架中的功能标签，
+      格式为"理论角色名：人物名（演员名）"。角色被还原为理论占位符。
+      与F-C08（框架套用）相关但不重复——F-C08是认知层，F-S10是结构层。
+    evidence: >
+      原文"一、基础人物定位"节：访谈者：大忽悠（赵本山）/
+      来访者：范厨师（范伟）/外部阻抗者：高秀敏（大忽悠妻子）
+    verification: >
+      人类文学批评中角色在先、理论联想在后，且允许一个角色对应多个理论概念。
+      人物名是主语，理论标签是谓语——而非反过来。
+    needs_more_samples: true
+
+fingerprints_expanded:
+  - id: F-C08
+    name: 现代框架强行套用
+    change: 范围扩展
+    description: >
+      原有范围仅覆盖"现代框架→古代文本"的时差错位。
+      新增pop culture变体例证：ai-004将MI全套框架作为预置"解码器"
+      逐段拆解小品《卖拐》。与心经案例共享同一根因——框架是预置货架，
+      分析对象是挂上去的商品，缺乏方法论自觉。
+    confidence_unchanged: 低
+
+fingerprints_downgraded: []
+fingerprints_deleted: []
+
+rules_updated: []
+
+files_modified:
+  - fingerprints/ai/deep_gen.md（F-C08扩展+F-S10新增，85→~105行，7→8指纹）
+  - fingerprints/index.md（文件清单+修正记录+状态表更新）
+
+output_rules_compressed: false
+key_finding: >
+  AI在"用学术框架分析流行文化"这个细分任务中表现出两种特有模式：
+  (1) F-C08扩展——框架套用的范围从古代文本延伸到流行文化产品，
+  共享同一根因（缺乏方法论自觉）；
+  (2) F-S10——角色→理论标签映射，这是框架套用在"人物分析"环节的
+  具体落地技术。两个指纹互补：F-C08解释了"为什么整篇文章是这个结构"，
+  F-S10解释了"为什么人物出场是这个格式"。
+
+total_fingerprints: 76→77
+ai_samples: 3→4
+
+---
+
+evolution_id: evo-010
+date: 2026-06-09
+material: 人类写作/范文系列（4篇） vs ai写作/卖拐.txt
+material_type: 跨样本对比分析（人类范文 vs AI框架驱动型分析文）
+human_samples: [范文.txt, 范文1.txt, 范文2.txt, 范文3.txt]
+ai_sample: ai-004 卖拐.txt
+
+new_ai_fingerprints:
+  - id: F-C09
+    name: 外部权威框架依赖
+    category: 认知指纹（F-C系列）
+    confidence: 中
+    description: >
+      分析文章的核心权威来源不是作者自己的观察或推理，而是导入的外部学科框架。
+      框架以完整学术身份出场，说服力来自学科prestige。作者是"框架→对象"的翻译器。
+      与F-C08互补：F-C08管"怎么套"，F-C09管"套的是什么"。
+      P-C01 + F-C08 + F-C09 = AI框架驱动型分析文的完整画像。
+    evidence: >
+      卖拐L1-2：MI以"临床心理学经典技术"身份出场，全套概念装置第二段完整列出。
+      ai-003心经解读同样命中（佛教哲学作为外部权威）。
+    verification: >
+      0/4人类范文使用外部权威框架。范文2/3均自创框架。范文1借用"黑暗森林"但作为
+      个人隐喻/类比而非分析框架。人类学术写作借用框架时会标注"从X视角看"。
+    needs_more_samples: true（当前2样本：ai-003+ai-004）
+
+new_human_fingerprints:
+  - id: H-C15
+    name: 自创框架而非导入框架
+    category: 框架指纹
+    ai_achievable: 是
+    description: >
+      需要组织复杂观察时，从直接经验中提炼自己的分类体系，而非导入外部既有学科框架。
+      框架被呈现为"我是这么想的"。常有粗粝边缘、个人化命名、设计痕迹可见，
+      且明确标注个人性（"叠个甲""只是为了分类和好玩"）。
+    evidence: >
+      范文2：六个特质（好奇心/靠谱/事实洁癖/多元思维/忍受不确定性/低ego高自驱）
+      范文3：四个维度十个等级（可控性/广度/形态/角色）
+    verification: >
+      2/4人类范文命中。范文2/3均自创框架。范文.txt不使用框架。范文1借用隐喻但不作为分析框架。
+      AI深度哲学文（103/104）展示了自创框架能力，但在分析任务中默认导入外部框架。
+
+fingerprints_expanded: []
+fingerprints_downgraded: []
+fingerprints_deleted: []
+
+files_modified:
+  - fingerprints/ai/deep_gen.md（F-C09新增，~105→~120行，8→9指纹）
+  - fingerprints/human/exploratory.md（H-C15新增，~100→~115行，13→14指纹）
+  - fingerprints/index.md（文件清单+修正记录+状态表更新）
+
+key_finding: >
+  人类范文和AI卖拐在"框架使用"上呈现出镜像对称的模式——
+  人类自创框架（"我想了很久…想出来的"），AI导入外部权威框架（"MI是经典技术"）。
+  这构成了一个完整的对比指纹对：F-C09（AI侧：外部权威依赖）⟷ H-C15（人类侧：自创框架）。
+  改写策略明确：引导AI像范文2/3那样从观察中提炼自己的分类，而非导入既有理论的权威来背书。
+
+total_fingerprints: 77→79（+2：F-C09 + H-C15）
+ai_fingerprints: 33→34
+human_fingerprints: 45→46
+
+---
+
+evolution_id: evo-011
+date: 2026-06-09
+material: 人类写作/wangxiaobo-txt/essay.tex（王小波杂文集，~180000字）
+material_type: 跨体裁通用人类指纹提取
+human_sample: human-015（王小波杂文集）
+
+new_human_fingerprints:
+  - id: H-C16
+    name: 知识边界自觉
+    category: 认知诚实指纹
+    ai_achievable: 否
+    description: >
+      作者精确标注自己知道什么、不知道什么、哪里是推测。不是模糊hedging
+      （"可能""也许"）——是精确划界。读者始终清楚作者脚下的地面哪里是实的、
+      哪里是试探的。当作者做出强判断时你信，因为他们已经在不懂的地方诚实过了。
+    evidence: >
+      王小波杂文几乎每篇都有至少一处知识边界标注。"有些地方我不同意，有些部分
+      我没看懂（这本书里夹杂着五线谱，但我不识谱）"（《小说的艺术》）。"坦白地说，
+      这些电影我没怎么看"（《电影·韭菜·旧报纸》）。"我不知道这是为什么"（《洋鬼子
+      与辜鸿铭》）。范文系列也有更轻微的表现（范文1"没办法100%确定"）。
+    verification: >
+      卖拐为完美反例——全文零处知识边界标注，MI框架被呈现为完整确定的权威知识。
+      AI默认对所有内容分配均等置信度。H-C16 是 AI 最难伪造的人类指纹之一——
+      因为AI没有"懂"和"不懂"的体验差异。
+    injection_priority: 最高
+    injection_note: >
+      这是AI味最快速的降噪方式之一。一段真诚的"我不懂"比十段炫技的论证更能建立
+      读者信任。改写时强制在二手资料/多解情境/知识缺口/推测边界处标注。
+
+fingerprints_expanded: []
+fingerprints_downgraded: []
+fingerprints_deleted: []
+
+files_modified:
+  - fingerprints/human/true_human.md（H-C16新增，~50→~68行，5→6指纹）
+  - fingerprints/index.md（文件清单+修正记录+状态表更新）
+
+key_finding: >
+  王小波杂文揭示了一个AI几乎无法伪造的人类写作特征——知识边界自觉。
+  从已有24条王小波指纹中，这是唯一被遗漏的"完全跨体裁"通用模式。
+  H-C16 不依赖文学语境、不依赖叙事结构、不依赖中文特有的语言游戏——
+  它在任何非虚构写作中都适用，且直接反制AI的核心弱点（均匀自信）。
+  改写管线应将其提升为高优先级注入目标。
+
+total_fingerprints: 79→80（+1：H-C16）
+human_fingerprints: 46→47

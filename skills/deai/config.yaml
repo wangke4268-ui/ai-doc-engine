@@ -1,0 +1,222 @@
+# 去AI味引擎配置文件（2026-06-04标签修正后更新）
+
+# 文本类型分类
+# 注意：下列"包装指纹"指人类内容生产中高频使用的包装策略（非AI特有）。
+# "AI惯性指纹"指AI在生成文本时的惯性模式（来自AI实际产出验证）。
+# 两者都需要清除，但来源不同。详见 fingerprints.md 和 human_fingerprints.md。
+
+text_types:
+  thought-essay:
+    name: 思想类文章
+    description: 概念推演、哲学思辨、底层逻辑分析
+    packaging_fingerprints:
+      - 预告式框架（开头列出所有要点）
+      - 均匀展开（每个观点等量空间）
+      - 过度定义（不信任读者理解力）
+      - 安全的哲学立场（消解矛盾而非在矛盾中思考）
+    ai_inertia_fingerprints:
+      - 均质高密度（全文无松弛段，F-S06）
+      - 完美追踪无迷路（F-S07）
+      - 单一思维气质（F-C06）
+    exploratory_target:
+      - 问题驱动而非主题驱动
+      - 概念从论证中涌现
+      - 判断有立场风险
+      - 思考不闭合
+
+  tech-writing:
+    name: 技术类文章
+    description: 技术概念、工具教程、实践方案
+    packaging_fingerprints:
+      - 正确路径叙述（无踩坑过程）
+      - 机械定义-参数-示例三元组
+      - 假中立方案对比
+    ai_inertia_fingerprints:
+      - 模板化过渡词
+      - 排比式建议（"少X，多Y"）
+    exploratory_target:
+      - 保留错误和修正路径
+      - 问题驱动而非工具驱动
+      - 代码与解释自然交错
+      - 有偏好的工具评价
+
+  social-media-long:
+    name: 公众号长文
+    description: 深度阅读、观点输出、知识传播
+    packaging_fingerprints:
+      - 预告式框架（P-S01）
+      - 并列块式结构（P-S03）
+      - CODA式结尾（P-S04）
+      - 段落功能标签化（P-S05）
+      - 加粗关键词+定义（P-L01）
+      - 标准化过渡（P-L02）
+      - 空泛共情句（P-L03）
+    ai_inertia_fingerprints:
+      - 模板化CTA
+      - 可预测的情绪曲线
+    exploratory_target:
+      - 场景锚点真实
+      - 叙事有裂缝
+      - 用"我"不用"我们"
+      - 有个人措辞习惯
+
+  commentary:
+    name: 评论随笔
+    description: 对具体事件/现象/作品的个人化反应
+    packaging_fingerprints:
+      - 过度事件复述
+      - 正方反方平衡术（P-C03 安全判断）
+      - 结论像社论（安全得体）
+    ai_inertia_fingerprints:
+      - "不是而是"句式密集（F-R02）
+    exploratory_target:
+      - 跳过事件复述
+      - 判断可追溯到作者处境
+      - 允许偏激立场（H-E02）
+      - 语言有脾气
+
+  commercial-copy:
+    name: 商业文案
+    description: 品牌传播、产品介绍、营销转化
+    packaging_fingerprints:
+      - 通用品牌叙事（可替换品牌名）
+      - 空洞价值主张（品质/创新/赋能/极致）
+      - 模板化痛点-方案-见证
+      - 无法验证的事实
+    ai_inertia_fingerprints:
+      - 排比式卖点（F-R01）
+    exploratory_target:
+      - 只有本品牌能说的话
+      - 具体可验证的承诺
+      - 节奏有效而非词藻华丽
+      - 从真问题出发
+
+  report:
+    name: 报告类文本
+    description: 调研分析、方案建议、研究摘要
+    packaging_fingerprints:
+      - 目录式绪论
+      - 数据到结论的分析断层
+      - 回避不确定性
+      - 建议像空话
+    exploratory_target:
+      - 主问题驱动
+      - 补上"为什么"分析层
+      - 坦白不确定区域
+      - 建议可被验证追责
+
+  personal-expression:
+    name: 个人表达类文本
+    description: 个人经历、感悟、情感表达
+    packaging_fingerprints:
+      - 通用感悟（人生就是如此）
+      - 过度整洁的情感
+      - 强行完整
+    ai_inertia_fingerprints:
+      - 写作人格入侵（AI生成的"人格"表演）
+    exploratory_target:
+      - 只有此人知道的细节（H-E04）
+      - 真实措辞习惯（H-L02）
+      - 允许不完整
+      - 对抗自我审查
+
+  literary-fiction:
+    name: 小说/叙事类文本
+    description: 通过叙事承载思想，故事即论证。不靠逻辑推演靠场景呈现让读者自己得出结论
+    packaging_fingerprints:
+      - 情节过分工整（起承转合机械）
+      - 人物功能化（每个人物只服务于一个主题）
+      - 主题先行（先有道理再有故事）
+      - 结局收束过度
+    ai_inertia_fingerprints:
+      - 均质叙事密度（F-S06 变体）
+      - 人物声音同质化
+      - 隐喻解释过度（"这个故事告诉我们..."）
+      - 情绪曲线可预测
+    exploratory_target:
+      - 叙事即论证（H-C10）——让故事自己说话
+      - 荒诞还原（H-C11）——把命题推到荒谬极点
+      - 元层自返（H-C12）——写作者在文本中讨论写作
+      - 短句暴击（H-L08）——长叙事后突然短句
+      - 离题即正题（H-N02）——主题藏在"闲笔"里
+      - 故意未完成（H-S09）——不给故事终点
+    narrative_target:
+      - 作者/叙述者/角色多重分离（H-N01）
+      - 身体作为哲学器官（H-N03）
+      - 循环重写或多现实交织（H-S07/H-S08）
+      - 粗粝口语直出（H-L07）
+      - 重复作为催眠节奏（H-L09）
+
+  work-document:
+    name: 工作文档/技术文档类
+    description: 技术方案、投标文件、实施方案、白皮书、技术规格书等正式工作文档。核心目标是真实性和准确性——不是"探索性"或"个人声音"。
+    # 关键认知：此类型去AI味的逻辑与其他所有类型不同。
+    # 框架/目录/层次编号/标准化术语 = 体裁要求，不是包装指纹。
+    # AI味在本类型中的表现：模板幻觉、假精确数据、均质化细节密度、缺少真实磨损痕迹。
+    genre_legitimate_features:
+      - 目录与层次化编号（体裁的导航基础设施）
+      - 标准化章节结构（行业规范和招标要求）
+      - 文档元数据块（版本/日期/作者/审批链/变更记录）
+      - 需求→响应→证据三段式（投标/方案的标准论证结构）
+      - 并列模块化结构（技术规格书的功能要求）
+      - 表格化技术参数（可测试性要求）
+    ai_failure_patterns:
+      - WD-F01: 模板幻觉——在占位符处填入编造的具体值
+      - WD-F02: 均质化细节密度——所有章节同等详细
+      - WD-F03: 假精确数据——没有来源的具体数字
+      - WD-F04: 通用设计原则模板——先进性/实用性/安全性等无项目针对性的解释
+      - WD-F05: 术语过度规整——强迫100%术语一致
+      - WD-F06: 无真实磨损痕迹——缺少版本跳跃/TODOs/待补充项
+      - WD-F07: 过度解释为什么——每个技术决策都附带"因为..."
+      - WD-F08: 全知全能叙述——不承认不确定性
+    human_positive_features:
+      - WD-H01: 非对称深度——作者专业领域极详细，非专业领域简洁
+      - WD-H02: 真实版本演进痕迹——版本记录有跳跃和空白
+      - WD-H03: 占位符和不确定性标记——"实施时规划""待定"
+      - WD-H04: 底层细节爆发——在某处突然扎入操作级细节
+      - WD-H05: 引用标准具体化——含完整编号/日期/发布单位
+      - WD-H06: 响应式写作结构——需求→响应→证据
+    rewrite_target:
+      - 保留体裁框架（不做G1/G4/G7）
+      - 消除假精确（WD-F01/F03/F05）
+      - 打破均质密度（WD-F02/F04）
+      - 注入真实磨损（WD-H02/H03/H04）
+      - 诚实对待不确定性（WD-F07/F08/H03）
+      - 不注入个人声音（工作文档不需要"我"）
+
+# 样本库配置
+samples:
+  min_pairs_per_type: 2
+  max_sample_size: 20000
+  registry_files:
+    human: samples/human/registry.yaml
+    ai: samples/ai/registry.yaml
+  current_samples:
+    human: 14（范文, 范文1, 范文2, 范文3, 道德经, 黄金时代, 白银时代, 黑铁时代, 实施方案, 实施方案例文, 技术白皮书, 例文, 例子文, 例文2）
+    ai: 2（103.txt, 104.txt）
+
+# 进化配置
+evolution:
+  analysis_dimensions:
+    - 写作动机
+    - 作者在场感
+    - 经验来源
+    - 论证生成方式
+    - 具体与抽象比例
+    - 信息组织方式
+    - 语言肌理
+    - 判断密度与立场
+    - 情绪功能
+    - 结构痕迹
+    - 结尾方式
+    - 认知产品感
+
+  fingerprint_confidence:
+    high: 仅出现在AI文本（AI改写产出），3+样本命中
+    medium: AI深度生成文显著高于人类，2+样本命中
+    low: AI略高，可能被人类样本证伪
+
+  degradation_rules:
+    - 1篇人类样本证伪 → 降一级
+    - 3篇人类样本证伪 → 删除指纹
+    - 原标签错误（如范文/103-104标签颠倒）→ 重新评估全部相关指纹（evo-003已执行）
