@@ -1,0 +1,16 @@
+# 源文件权重配置 — 建设实施方案压缩项目
+# 单源文件，权重最高级
+
+sources:
+  - file: "../../建设实施方案.txt"
+    type: "投标技术方案"
+    subtype: "建设实施方案"
+    weight: "high"
+    trust: "authoritative"
+    description: "正式投标文档，所有数据以此为权威来源"
+    notes: "原始文档存在 AI 模板膨胀，压缩时不得改变任何技术参数和承诺项"
+
+conflict_rules:
+  # 单源场景，不存在冲突
+  default: "以源文件为准"
+  priority_order: ["建设实施方案.txt"]
