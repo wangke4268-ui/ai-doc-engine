@@ -1,145 +1,270 @@
-# AI Document Engine (AI 文档工程逻辑引擎)
+# AI Document Engine · AI 文档工程逻辑引擎
 
-10-stage gate-controlled pipeline + deai writing engine — Claude Code skills for Chinese long document processing and de-AI rewriting.
+> **10-stage gate-controlled pipeline for long Chinese document processing.**
+> **10 阶段门控流水线，专为中国正式文档设计（投标、方案、报告、技术规格书）。**
 
-## What's Inside
+---
 
-| Module | Skills | Purpose |
-|---|---|---|
-| **Doc Engine** | 10 (1 orchestrator + 9 stages) | Long document pipeline — split, rewrite, validate, synthesize, layout |
-| **deai** | 1 (42 files) | Dual-fingerprint de-AI writing engine — diagnose, classify, clear, inject, self-check |
+## 设计逻辑 / Design Rationale
 
-## Doc Engine Pipeline
+### 核心问题：为什么大文件不能直接交给 AI 改写？
+
+一份 22 万字的投标方案交给 Claude Code：
+
+1. **上下文溢出** — 单次对话无法完整理解全文结构
+2. **改写不可追溯** — 改了哪里、为什么改、源出何处，全部丢失
+3. **质量不可验证** — 没有逐项对照需求矩阵，不知道漏了什么
+4. **团队不可协作** — 只有一个人能改，改了没法审
+
+### 解决方案：门控流水线 / Gated Pipeline
+
+把"一个 AI 改全文"拆成 **10 个阶段**，每个阶段有明确的输入、输出、校验标准。前一阶段的门禁未通过，禁止进入下一阶段。
 
 ```
-Source Registry → Structure Split → Asset Governance → Atom Rewrite
-    → Coverage Validate → Product Synthesize → DOCX Layout
-    → Change Impact ↺   → Final Acceptance ✓
+┌──────────┐    ┌──────────┐    ┌──────────┐    ┌──────────┐    ┌──────────┐
+│ ①        │    │ ②        │    │ ③        │    │ ④        │    │ ⑤        │
+│ Source   │───→│Structure │───→│ Asset    │───→│ Atom     │───→│Coverage  │
+│ Registry │    │ Split    │    │Governance│    │ Rewrite  │    │Validate  │
+│ 源文件登记│    │ 结构拆分  │    │ 素材治理  │    │ 原子重写  │    │ 覆盖校验  │
+└──────────┘    └──────────┘    └──────────┘    └──────────┘    └──────────┘
+                                                                     │
+                                                                     ▼
+┌──────────┐    ┌──────────┐    ┌──────────┐    ┌──────────┐    ┌──────────┐
+│ ⑩        │    │ ⑨        │    │ ⑧        │    │ ⑦        │    │ ⑥        │
+│ Final    │←───│ Change   │←───│ DOCX     │←───│Product   │←───│Coverage  │
+│Acceptance│    │ Impact   │    │ Layout   │    │Synthesize│    │ Validate │
+│ 最终验收  │    │ 变更影响  │    │ Word排版  │    │ 产品合成  │    │  继续    │
+└──────────┘    └──────────┘    └──────────┘    └──────────┘    └──────────┘
 ```
 
-| # | Skill | Purpose |
-|---|---|---|
-| 0 | `ai-document-engine-orchestrator` | Workflow controller — decide stage, enforce gates |
-| 1 | `doc-source-registry` | Register source files, assign trust weights |
-| 2 | `doc-structure-splitter` | Split large files into atomic chunks (≤5000 chars) |
-| 3 | `doc-asset-governance` | Govern images, tables, captions, footnotes |
-| 4 | `doc-atom-rewriter` | Rewrite atoms — de-AI, compress, align with specs |
-| 5 | `doc-coverage-validator` | Validate source coverage and consistency |
-| 6 | `doc-product-synthesizer` | Assemble atoms into deliverable Markdown |
-| 7 | `docx-layout-illustration` | Generate formal Word .docx with Chinese typesetting |
-| 8 | `doc-change-impact` | Classify change requests, route to correct regression |
-| 9 | `doc-final-acceptance` | Final delivery QA — format, content, compliance |
+### 关键设计决策 / Key Design Decisions
 
-## Installation
+| 决策 | 理由 |
+|---|---|
+| **原子化拆分（≤5000字符/原子）** | 超长文本一次改不完，拆小后每个原子可独立处理、独立审核、独立回滚 |
+| **源文件只读、永不修改** | 投标场景的数据准确性是生命线——源文件是唯一的真理来源 |
+| **覆盖率矩阵（需求→原子→成品）** | 确保招标文件的每一项要求都有对应的内容，不遗漏 |
+| **素材与文本分离** | 表格/图片/脚注不是"段落里的附件"，而是有独立生命周期的文档资产 |
+| **排版与内容分离（Stage 7 ≠ Stage 6）** | 排版调整不能改变事实性内容——这是两道独立门禁 |
+| **变更走回归路径（Stage 8）** | 改一个字≠直接编辑成品。变更分析→定位受影响的原子→回归重写 |
+| **10阶段而非3阶段** | 拆得够细，每步的校验标准才够具体可执行 |
 
-Each skill is a self-contained directory. Install to your Claude Code skills:
+---
+
+## 使用说明 / Usage Guide
+
+### 安装 / Installation
 
 ```bash
-# Copy all skills
+# 复制所有技能到 Claude Code 技能目录
 cp -r skills/* ~/.claude/skills/
 
-# Copy config templates (edit for your project)
+# 复制配置模板到你的项目（编辑后再使用）
 cp -r configs/ YOUR_PROJECT/configs/
 ```
 
-## Configuration
-
-The pipeline expects two config files per project:
-
-- `configs/source_weights.yaml` — source file registry with trust levels
-- `configs/document_rules.yaml` — split/compress/deai/output rules
-
-Templates are provided in `configs/`. Customize for your document type.
-
-## Usage
-
-Start a full pipeline run:
+### 全流程 / Full Pipeline
 
 ```text
 /ai-document-engine-orchestrator
 
-Run the full pipeline on my document. Project root is C:\my-project.
-The source is a 200K-word bid proposal — target 60K words, formal .docx output.
+对我的文档跑完整流水线。项目根目录 C:\my-project。
+源文件是一个 22 万字的投标方案，目标压缩到 6-8 万字，输出正式 .docx。
 ```
 
-Or jump to a specific stage:
+编排器会自动判断当前阶段，逐个调用下级技能。每个阶段完成后必须满足门禁条件才会进入下一阶段。
+
+### 单阶段 / Single Stage
+
+当只需要某个中间步骤时，跳过编排器直接调用：
+
+```text
+/doc-structure-splitter
+
+把这个 768KB 的 .txt 文件按章节拆成原子文件。保留表格完整性。
+```
 
 ```text
 /doc-atom-rewriter
 
-Rewrite atom A005_v1.md to formal deliverable content. Remove AI fingerprints,
-compress per signal level B (40% retention), align with contract requirements.
+重写 A005_v1.md。信号等级 B，保留率 40%。
+清除 AI 指纹（WD-F01~F08），注入工作文档人类指纹（WD-H01~H06）。
 ```
 
-## Core Invariants
+```text
+/docx-layout-illustration
 
-- Never modify raw source files
-- Never skip source registration for a new project
-- Never fabricate data — mark uncertainty with `[待确认: ...]`
-- Never put internal pipeline terms in customer deliverables
-- Never allow 5000+ character blocks into the writing stage
+把成品 Markdown 转成正式 .docx。
+页边距 2.54cm，标题黑体小二，正文仿宋四号，行距 28 磅。
+```
 
-## Example Project
+### 变更处理 / Change Handling
+
+```text
+/doc-change-impact
+
+§4.3 的功能描述需要更新——新增了 3 个 API 接口。分析哪些原子和章节受影响。
+```
+
+### 最终验收 / Final Acceptance
+
+```text
+/doc-final-acceptance
+
+对整套交付物跑最终验收——格式/内容/合规/覆盖率/禁止词。
+```
+
+---
+
+## 各阶段详解 / Stage Details
+
+### ① 源文件登记 / Source Registry
+
+| 输入 | 输出 |
+|---|---|
+| 项目目录 + 源文件 | `资料来源登记表.md`, `源文件权重表.md`, `文件分类清单.md` |
+
+对每个源文件标记：类型（合同/需求/方案/模板/素材）、可信度、冲突规则。原始文件从此只读。
+
+### ② 结构拆分 / Structure Split
+
+| 输入 | 输出 |
+|---|---|
+| 已登记的源文件 + `document_rules.yaml` | 结构化 Markdown + 原子文件 + 摘要卡片 + `拆分校验报告.md` |
+
+按语义边界（章/节/表格/清单）拆分，硬上限 5000 字符，表格保持完整不切分。
+
+### ③ 素材治理 / Asset Governance
+
+| 输入 | 输出 |
+|---|---|
+| 结构化源文件 + 原始 Word/PPT/PDF + 原子库 | `图片资源索引表.md`, `表格映射表.md`, `插图映射表.md`, `脚注尾注索引.md` |
+
+图片/表格/脚注作为独立文档资产管理——识别、去重、决策（插入/附录/跳过/转换）、建立插入映射。
+
+### ④ 原子重写 / Atom Rewrite
+
+| 输入 | 输出 |
+|---|---|
+| 原子文件 + 摘要卡 + 源文件权重 + 术语表 + 需求矩阵 | 版本化修订原子 + `冲突与纠偏记录.md` + `待确认事项表.md` |
+
+核心步骤：清洗内部术语→替换遗留项目数据→对齐合同和需求→标注不确定性→输出新版原子（不覆盖旧版）。**文档引擎的 deai 逻辑在此处执行。**
+
+### ⑤ 覆盖校验 / Coverage Validator
+
+| 输入 | 输出 |
+|---|---|
+| 源文件登记表 + 原子覆盖矩阵 + 合同/需求矩阵 + 图片/表格映射 | `覆盖率校验报告.md`, `一致性校验报告.md`, `未覆盖清单.md` |
+
+验证每一项重要源内容有对应的成品输出、每个正式章节有源覆盖、每个合同节点有关联内容。**未覆盖的明确报告，不隐藏缺口。**
+
+### ⑥ 产品合成 / Product Synthesize
+
+| 输入 | 输出 |
+|---|---|
+| 章节模板 + 已审原子版本 + 图片/表格插入映射 + 校验报告 | Markdown 成品 + `成品章节回溯表.md` + `合成日志.md` |
+
+按目标章节和顺序组装原子，插入图表占位符，清洗工程术语。**不直接从大文件合成。**
+
+### ⑦ Word 排版 / DOCX Layout
+
+| 输入 | 输出 |
+|---|---|
+| 已审 Markdown + 图片插入映射 + 表格映射 + 排版配置 | 正式 `.docx` + `Word排版报告.md` + `图片插入报告.md` |
+
+应用页面/字体/标题/表格/题注/页眉页脚样式。**排版不能改变事实性内容。** 有 LibreOffice 时跑渲染 QA，否则做结构性 DOCX 检查。
+
+### ⑧ 变更影响 / Change Impact
+
+| 输入 | 输出 |
+|---|---|
+| 用户变更请求 + 当前交付物 + 源文件登记表 + 矩阵 | `变更影响分析报告.md` + `受影响文件清单.md` + `建议启动工作流.md` |
+
+问题分类：排版问题/局部措辞/事实错误/缺失模块/新增模块/范围变更 → 定位受影响的阶段和文件 → 决定回归路径。**不直接编辑最终交付物。**
+
+### ⑨ 最终验收 / Final Acceptance
+
+| 输入 | 输出 |
+|---|---|
+| 最终交付物 + 校验报告 + 源文件登记表 + 覆盖矩阵 | `成品验收报告.md` + `可交付文件清单.md` + `待人工确认事项.md` |
+
+检查：文件存在且可打开、章节/字数/页码/图表数量、禁止词/遗留污染/未解决占位符、源可追溯性。结论：可交付 / 附注交付 / 不可交付。
+
+---
+
+## 配置文件 / Configuration
+
+### document_rules.yaml
+
+控制整个流水线的行为：
+
+```yaml
+split:
+  atom_max_chars: 5000        # 原子硬上限
+  split_strategy: semantic_first  # 语义边界优先
+
+compress:
+  signal_levels:
+    A: { retention: 0.8 }    # 核心技术参数 → 保留80%
+    B: { retention: 0.4 }    # 结构必需 → 保留40%
+    C: { retention: 0.15 }   # 模板套话 → 保留15%
+
+deai:
+  mode: work-document         # 工作文档模式
+  fingerprints:
+    remove: [WD-F01~F08]     # 清除AI失败模式
+    inject: [WD-H01~H06]     # 注入人类正例
+```
+
+### source_weights.yaml
+
+源文件登记与可信度配置：
+
+```yaml
+sources:
+  - file: "投标方案.txt"
+    type: "投标技术方案"
+    weight: "high"
+    trust: "authoritative"
+
+conflict_rules:
+  default: "以源文件为准"
+```
+
+---
+
+## 项目产出结构 / Project Output Structure
 
 ```
 project/
-├── source/              # Raw source files (read-only)
+├── source/                    # 原始源文件（只读）
 ├── configs/
-│   ├── document_rules.yaml
-│   └── source_weights.yaml
-└── output/
-    ├── 00_诊断报告/
-    ├── 01_结构化中间稿/
-    ├── 02_原子化拆分库/
-    ├── 03_原子任务修订区/
-    ├── 04_校验报告/
-    ├── 05_成品草稿/
-    └── 06_最终验收/
+│   ├── document_rules.yaml    # 拆分/压缩/deai/输出规则
+│   └── source_weights.yaml    # 源文件权重配置
+└── 工程输出/                   # 流水线产出
+    ├── 00_诊断报告/            # 初步诊断
+    ├── 01_结构化中间稿/        # 源文件登记
+    ├── 02_原子化拆分库/        # 原子文件 + 索引
+    ├── 03_原子任务修订区/      # 版本化修订原子
+    ├── 04_校验报告/            # 覆盖率和一致性
+    ├── 05_成品草稿/            # 合成 Markdown + .docx
+    └── 06_最终验收/            # 验收报告
 ```
 
 ---
 
-## deai — 去AI味写作引擎
+## 核心不变量 / Core Invariants
 
-Dual-fingerprint self-evolving writing engine. Converts "packaged cognition" into "exploratory cognition."
+- **不修改原始源文件** — source/ 目录永远只读
+- **不跳过源文件登记** — 新项目的第一步必须是登记
+- **不编造数据** — 不确定的信息标记 `[待确认: ...]`
+- **不把工程术语写进交付物** — 禁止词和内部流程术语不出现在成品中
+- **不超过 5000 字符** — 原子拆分硬上限，超过必须再拆
+- **不做"直接改全文"** — 编排器的存在就是为了防止这个
 
-### Pipeline
+## 配套工具 / Companion
 
-```
-Input → Diagnose → Classify (scene/length/type) → Load fingerprints
-  → Clear AI fingerprints (P-series packaging + F-series inertia)
-  → Inject human fingerprints (H-series exploratory + true-human)
-  → Scene/length templates → Type rules → Self-check → Output
-```
-
-### Fingerprint Library
-
-| Category | Files | Count |
-|---|---|---|
-| AI inertia (`fingerprints/ai/inertia.md`) | F-L01, F-R01~F-R04 — dash abuse, parallelism, "不是…而是" | 8 |
-| AI deep-gen (`fingerprints/ai/deep_gen.md`) | F-S06, F-S07, F-C06 — uniform density, perfect tracking | 3 |
-| Packaging (`fingerprints/ai/packaging.md`) | P-S01~P-L03 — preview frames, CODA endings, keyword bold | 8 |
-| Human exploratory (`fingerprints/human/exploratory.md`) | H-C01~H-L04 — thought arrows, self-correction, non-closure | 14 |
-| True human (`fingerprints/human/true_human.md`) | H-L02, H-L05, H-E02, H-E04, H-S06 — idioms, temper, quirks | 5 |
-| Daodejing (`fingerprints/human/daodejing.md`) | H-C07~H-L06 — philosophical mode | 5 |
-| Narrative (`fingerprints/human/narrative.md`) | H-C10~H-L12 + Short-H — story as argument | 12 |
-| Essay (`fingerprints/human/essay.md`) | H-C13~H-L11 — argumentative non-fiction | 8 |
-| Work document (`fingerprints/human/work_document.md`) | WD-F01~H06 — formal document mode | 14 |
-
-### Evolution Engine
-
-Self-improves via: ingest samples → dual-track extract → cross-verify → compress rules → update libraries. User feedback has highest weight — manual edits reverse-infer intent.
-
-### Usage
-
-```text
-/deai
-
-这段文字AI味太重，帮我改一下：
-[ paste text ]
-```
-
----
+对于 AI 写作痕迹深度消除，配合使用 **[deai](https://github.com/wangke4268-ui/deai)** — 双指纹库自进化写作引擎。
 
 ## License
 
